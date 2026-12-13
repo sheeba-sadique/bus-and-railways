@@ -25,6 +25,7 @@ int main(void)
         printf("7. Book Ticket\n");
         printf("8. Cancel Ticket\n");
         printf("9. View Bookings\n");
+        printf("10. View User Details\n");
         printf("0. Exit\n");
 
         printf("\nEnter your choice: ");
@@ -34,7 +35,9 @@ int main(void)
             printf("Invalid input! Please enter a number.\n");
 
             int ch;
-            while ((ch = getchar()) != '\n' && ch != EOF);
+            while ((ch = getchar()) != '\n' && ch != EOF)
+            {
+            }
 
             continue;
         }
@@ -80,6 +83,10 @@ int main(void)
                 viewBookings();
                 break;
 
+            case 10:
+                displayUserDetails();
+                break;
+
             case 0:
                 printf("Thank you for using our system!\n");
                 break;
@@ -92,5 +99,3 @@ int main(void)
 
     return 0;
 }
-printf("10. View User Details\n");
-printf("11. Logout\n");

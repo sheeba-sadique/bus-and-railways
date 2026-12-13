@@ -1,33 +1,5 @@
 
 #include <stdio.h>
-#include "bus.h"
-
-void addBus(void)
-{
-    printf("Add Bus module coming soon.\n");
-}
-
-void displayBuses(void)
-{
-    printf("Bus list module coming soon.\n");
-}
-
-void searchBus(void)
-{
-    printf("Bus search module coming soon.\n");
-}
-
-int checkBusSeats(int busId, int seats)
-{
-    return 0;
-}
-
-int updateBusSeats(int busId, int seats)
-{
-    return 0;
-}
-
-#include <stdio.h>
 #include <string.h>
 #include "bus.h"
 
@@ -91,7 +63,6 @@ void addBus(void)
             b.time, b.fare, b.totalSeats, b.availableSeats);
 
     fclose(fp);
-
     printf("Bus added successfully!\n");
 }
 
@@ -191,13 +162,11 @@ int checkBusSeats(int busId, int seats)
     return 0;
 }
 
-/* Positive seats = reserve seats.
-   Negative seats = restore seats after cancellation. */
-
 int updateBusSeats(int busId, int seats)
 {
     Bus b;
     int found = 0;
+
     FILE *fp = fopen(BUS_FILE, "r");
     FILE *temp = fopen("data/buses_temp.txt", "w");
 
@@ -244,8 +213,13 @@ int updateBusSeats(int busId, int seats)
         return 0;
     }
 
-    if (remove(BUS_FILE) != 0 ||
-        rename("data/buses_temp.txt", BUS_FILE) != 0)
+    if (remove(BUS_FILE) != 0)
+    {
+        remove("data/buses_temp.txt");
+        return 0;
+    }
+
+    if (rename("data/buses_temp.txt", BUS_FILE) != 0)
     {
         printf("Error updating bus records.\n");
         return 0;
@@ -253,25 +227,25 @@ int updateBusSeats(int busId, int seats)
 
     return 1;
 }
+
 float getBusFare(int busId)
 {
-    int id, totalSeats, availableSeats;
-    char name[50], source[50], destination[50], time[10];
-    float fare;
-
+    Bus b;
     FILE *fp = fopen(BUS_FILE, "r");
+
     if (fp == NULL)
         return -1;
 
     while (fscanf(fp,
-        "%d|%49[^|]|%49[^|]|%49[^|]|%9[^|]|%f|%d|%d\n",
-        &id, name, source, destination, time,
-        &fare, &totalSeats, &availableSeats) == 8)
+           "%d|%49[^|]|%49[^|]|%49[^|]|%9[^|]|%f|%d|%d\n",
+           &b.id, b.name, b.source, b.destination,
+           b.time, &b.fare, &b.totalSeats,
+           &b.availableSeats) == 8)
     {
-        if (id == busId)
+        if (b.id == busId)
         {
             fclose(fp);
-            return fare;
+            return b.fare;
         }
     }
 

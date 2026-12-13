@@ -1,23 +1,5 @@
 
 #include <stdio.h>
-#include "booking.h"
-
-void bookTicket(void)
-{
-    printf("Ticket booking coming soon.\n");
-}
-
-void cancelTicket(void)
-{
-    printf("Ticket cancellation coming soon.\n");
-}
-
-void viewBookings(void)
-{
-    printf("Booking details coming soon.\n");
-}
-
-#include <stdio.h>
 #include <string.h>
 #include "booking.h"
 #include "user.h"
@@ -41,6 +23,7 @@ void bookTicket(void)
 {
     Booking b;
     int choice;
+    float fare;
 
     b.userId = getCurrentUserId();
 
@@ -68,17 +51,17 @@ void bookTicket(void)
     }
 
     printf("Enter Bus/Train ID: ");
-    if (scanf("%d", &b.transportId) != 1)
+
+    if (scanf("%d", &b.transportId) != 1 || b.transportId <= 0)
         return;
 
     printf("Enter number of seats: ");
+
     if (scanf("%d", &b.seats) != 1 || b.seats <= 0)
     {
         printf("Invalid seat count.\n");
         return;
     }
-
-    float fare;
 
     if (b.type == 'B')
     {
@@ -143,10 +126,12 @@ void bookTicket(void)
     if (fp == NULL)
     {
         printf("Booking could not be saved.\n");
+
         if (b.type == 'B')
             updateBusSeats(b.transportId, -b.seats);
         else
             updateTrainSeats(b.transportId, -b.seats);
+
         return;
     }
 
@@ -228,8 +213,8 @@ void cancelTicket(void)
 
     if (fp == NULL || temp == NULL)
     {
-        if (fp) fclose(fp);
-        if (temp) fclose(temp);
+        if (fp != NULL) fclose(fp);
+        if (temp != NULL) fclose(temp);
 
         printf("Unable to process cancellation.\n");
         return;

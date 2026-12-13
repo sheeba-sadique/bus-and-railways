@@ -1,33 +1,5 @@
 
 #include <stdio.h>
-#include "railway.h"
-
-void addTrain(void)
-{
-    printf("Add Train module coming soon.\n");
-}
-
-void displayTrains(void)
-{
-    printf("Train list module coming soon.\n");
-}
-
-void searchTrain(void)
-{
-    printf("Train search module coming soon.\n");
-}
-
-int checkTrainSeats(int trainId, int seats)
-{
-    return 0;
-}
-
-int updateTrainSeats(int trainId, int seats)
-{
-    return 0;
-}
-
-#include <stdio.h>
 #include <string.h>
 #include "railway.h"
 
@@ -91,7 +63,6 @@ void addTrain(void)
             t.time, t.fare, t.totalSeats, t.availableSeats);
 
     fclose(fp);
-
     printf("Train added successfully!\n");
 }
 
@@ -191,9 +162,6 @@ int checkTrainSeats(int trainId, int seats)
     return 0;
 }
 
-/* Positive seats = reserve.
-   Negative seats = restore after cancellation. */
-
 int updateTrainSeats(int trainId, int seats)
 {
     Train t;
@@ -245,8 +213,13 @@ int updateTrainSeats(int trainId, int seats)
         return 0;
     }
 
-    if (remove(TRAIN_FILE) != 0 ||
-        rename("data/trains_temp.txt", TRAIN_FILE) != 0)
+    if (remove(TRAIN_FILE) != 0)
+    {
+        remove("data/trains_temp.txt");
+        return 0;
+    }
+
+    if (rename("data/trains_temp.txt", TRAIN_FILE) != 0)
     {
         printf("Error updating train records.\n");
         return 0;
@@ -254,25 +227,25 @@ int updateTrainSeats(int trainId, int seats)
 
     return 1;
 }
+
 float getTrainFare(int trainId)
 {
-    int id, totalSeats, availableSeats;
-    char name[50], source[50], destination[50], time[10];
-    float fare;
-
+    Train t;
     FILE *fp = fopen(TRAIN_FILE, "r");
+
     if (fp == NULL)
         return -1;
 
     while (fscanf(fp,
-        "%d|%49[^|]|%49[^|]|%49[^|]|%9[^|]|%f|%d|%d\n",
-        &id, name, source, destination, time,
-        &fare, &totalSeats, &availableSeats) == 8)
+           "%d|%49[^|]|%49[^|]|%49[^|]|%9[^|]|%f|%d|%d\n",
+           &t.id, t.name, t.source, t.destination,
+           t.time, &t.fare, &t.totalSeats,
+           &t.availableSeats) == 8)
     {
-        if (id == trainId)
+        if (t.id == trainId)
         {
             fclose(fp);
-            return fare;
+            return t.fare;
         }
     }
 

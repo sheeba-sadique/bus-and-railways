@@ -1,23 +1,4 @@
 
-#include<stdio.h>
-#include "user.h"
-
-void registerUser(void)
-{
-    printf("User registration coming soon.\n");
-}
-
-int loginUser(void)
-{
-    printf("User login coming soon.\n");
-    return 0;
-}
-
-void displayUserDetails(void)
-{
-    printf("User details coming soon.\n");
-}
-
 #include <stdio.h>
 #include <string.h>
 #include "user.h"
@@ -36,8 +17,7 @@ static int currentUserId = 0;
 
 void registerUser(void)
 {
-    User u;
-    User temp;
+    User u, temp;
 
     FILE *fp = fopen(USER_FILE, "a+");
 
@@ -48,6 +28,7 @@ void registerUser(void)
     }
 
     printf("\nEnter User ID: ");
+
     if (scanf("%d", &u.id) != 1 || u.id <= 0)
     {
         printf("Invalid User ID.\n");
@@ -163,6 +144,7 @@ void displayUserDetails(void)
 
     fclose(fp);
 }
+
 int getCurrentUserId(void)
 {
     return currentUserId;

@@ -1,19 +1,20 @@
+
 #include <stdio.h>
-#include "../include/bus.h"
+#include "bus.h"
 
 void addBus(void)
 {
-    printf("\nAdd Bus Module");
+    printf("Add Bus module coming soon.\n");
 }
 
 void displayBuses(void)
 {
-    printf("\nDisplay Buses Module");
+    printf("Bus list module coming soon.\n");
 }
 
 void searchBus(void)
 {
-    printf("\nSearch Bus Module");
+    printf("Bus search module coming soon.\n");
 }
 
 int checkBusSeats(int busId, int seats)

@@ -107,7 +107,7 @@ Before running the application, ensure that you have:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/Bus-Railway-Reservation-System.git
+git clone https://github.com/sheeba-sadique/bus-and-railways.git
 ```
 
 ### Step 2: Navigate to the Project Directory
@@ -122,12 +122,6 @@ For a single-file implementation:
 
 ```bash
 gcc main.c -o reservation
-```
-
-For a multi-file implementation:
-
-```bash
-gcc src/main.c src/reservation.c -o reservation
 ```
 
 ### Step 4: Execute the Application

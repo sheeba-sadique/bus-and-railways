@@ -131,13 +131,6 @@ gcc main.c -o reservation
 ```bash
 reservation.exe
 ```
-
-**Linux / macOS:**
-
-```bash
-./reservation
-```
-
 ## Application Workflow
 
 ```text

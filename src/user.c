@@ -1,18 +1,19 @@
-#include <stdio.h>
-#include "../include/user.h"
+
+#include<stdio.h>
+#include "user.h"
 
 void registerUser(void)
 {
-    printf("\nUser Registration Module");
+    printf("User registration coming soon.\n");
 }
 
 int loginUser(void)
 {
-    printf("\nUser Login Module");
+    printf("User login coming soon.\n");
     return 0;
 }
 
 void displayUserDetails(void)
 {
-    printf("\nUser Details Module");
+    printf("User details coming soon.\n");
 }

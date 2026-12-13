@@ -1,17 +1,18 @@
+
 #include <stdio.h>
-#include "../include/booking.h"
+#include "booking.h"
 
 void bookTicket(void)
 {
-    printf("\nTicket Booking Module");
+    printf("Ticket booking coming soon.\n");
 }
 
 void cancelTicket(void)
 {
-    printf("\nTicket Cancellation Module");
+    printf("Ticket cancellation coming soon.\n");
 }
 
 void viewBookings(void)
 {
-    printf("\nView Bookings Module");
+    printf("Booking details coming soon.\n");
 }

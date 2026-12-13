@@ -1,19 +1,20 @@
+
 #include <stdio.h>
-#include "../include/railway.h"
+#include "railway.h"
 
 void addTrain(void)
 {
-    printf("\nAdd Train Module");
+    printf("Add Train module coming soon.\n");
 }
 
 void displayTrains(void)
 {
-    printf("\nDisplay Trains Module");
+    printf("Train list module coming soon.\n");
 }
 
 void searchTrain(void)
 {
-    printf("\nSearch Train Module");
+    printf("Train search module coming soon.\n");
 }
 
 int checkTrainSeats(int trainId, int seats)

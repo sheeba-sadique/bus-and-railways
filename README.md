@@ -1,218 +1,131 @@
 # Bus and Railway Reservation Management System
 
-A console-based reservation management application developed using **C Programming** to manage passenger information, seat availability, ticket bookings, cancellations, fare calculations, and reservation records.
+A console-based reservation management system developed using the C programming language. The project provides basic bus and railway search, user management, ticket booking, and cancellation features using text-file storage.
 
----
+# Features
 
-## Overview
+- User registration and login
+- View available buses
+- Search buses by ID
+- View available trains
+- Search trains by ID
+- Book bus and train tickets
+- Cancel booked tickets
+- View booking details
+- View user details
+- Automatic seat availability updates
+- File handling for storing users, transport details, and bookings
 
-The **Bus and Railway Reservation Management System** is designed to simplify and organize the reservation process for bus and railway transportation. The application provides essential reservation functionalities through a menu-driven interface while maintaining passenger and booking information.
+# Technologies Used
 
-The project focuses on applying core C programming concepts to a practical, real-world management system. It uses structured data management, modular programming, pointers, and file handling to perform reservation-related operations efficiently.
+- **Language:** C
+- **Compiler:** GCC
+- **IDE:** Visual Studio Code / Dev-C++
+- **Storage:** Text files
+- **Version Control:** Git and GitHub
 
-## Key Features
-
-- **Seat Availability Management** – Displays available and reserved seats.
-- **Ticket Reservation** – Allows passengers to book available seats.
-- **Ticket Cancellation** – Supports cancellation of existing reservations.
-- **Fare Calculation** – Calculates ticket fares based on the reservation details.
-- **Passenger Management** – Maintains passenger identification and personal information.
-- **Reservation Records** – Stores booking and cancellation information.
-- **Reservation Reports** – Generates passenger and booking reports.
-- **File Persistence** – Maintains records using file handling.
-
-## Technologies & Concepts
-
-| Category | Technology / Concept |
-|---|---|
-| Programming Language | C |
-| Compiler | GCC |
-| Programming Paradigm | Procedural Programming |
-| Interface | Command-Line Interface (CLI) |
-| Data Management | Arrays and Structures |
-| Memory Access | Pointers |
-| Data Organization | Unions |
-| Data Persistence | File Handling |
-| Program Organization | User-Defined Functions |
-
-## C Programming Concepts Implemented
-
-This project demonstrates the following mandatory C programming concepts:
-
-| Concept | Application |
-|---|---|
-| **Arrays** | Maintain seat availability and passenger reservation records. |
-| **Functions** | Implement modular operations such as `displaySeats()`, `bookTicket()`, `cancelTicket()`, and `calculateFare()`. |
-| **Pointers** | Pass passenger and seat information to reservation functions. |
-| **Structures** | Define `Passenger`, `Seat`, and `Reservation` structures. |
-| **Union** | Store alternative passenger identification information, such as passport references or other permitted IDs. |
-| **File Pointers** | Maintain passenger, booking, and cancellation records using file operations. |
-| **Static Storage Class** | Maintain the booking count throughout program execution. |
-| **Register Storage Class** | Support frequently accessed seat-search variables. |
-| **Auto Storage Class** | Manage local variables used in fare calculations. |
-| **Extern Storage Class** | Access shared reservation settings across multiple source files. |
-
-## System Modules
-
-### 1. Seat Availability
-Displays the current seat status and allows users to identify available seats before making a reservation.
-
-### 2. Ticket Booking
-Collects passenger details, checks seat availability, calculates the fare, and records the reservation.
-
-### 3. Ticket Cancellation
-Processes existing reservation cancellations and updates the corresponding seat availability and records.
-
-### 4. Fare Calculation
-Calculates the applicable fare based on the reservation details.
-
-### 5. Passenger Management
-Maintains passenger information, including identification details and reservation-related data.
-
-### 6. Reservation Reports
-Displays passenger reservation information and maintains booking and cancellation records.
-
-## Project Structure
+# Project Structure
 
 ```text
-Bus-Railway-Reservation-System/
+bus-and-railways/
+│
+├── include/
+│   ├── common.h
+│   ├── bus.h
+│   ├── railway.h
+│   ├── user.h
+│   └── booking.h
 │
 ├── src/
 │   ├── main.c
-│   ├── reservation.c
-│   └── reservation.h
+│   ├── bus.c
+│   ├── railway.c
+│   ├── user.c
+│   └── booking.c
 │
 ├── data/
-│   ├── passengers.dat
-│   ├── bookings.dat
-│   └── cancellations.dat
+│   ├── buses.txt
+│   ├── trains.txt
+│   ├── users.txt
+│   └── bookings.txt
 │
-├── screenshots/
-│
+├── docs/
 └── README.md
 ```
 
-*The above structure is a suggested organization. Adjust it according to the actual files in your repository.*
+# How to Compile and Run
 
-## Prerequisites
+# Using GCC
 
-Before running the application, ensure that you have:
-
-- A C compiler (GCC recommended).
-- A terminal or command prompt.
-- A code editor such as Visual Studio Code (optional).
-
-## Installation and Execution
-
-### Step 1: Clone the Repository
+1. Clone or download this repository.
+2. Open the project folder in VS Code.
+3. Open the terminal in the project root directory.
+4. Compile the program:
 
 ```bash
-git clone https://github.com/sheeba-sadique/bus-and-railways.git
+gcc -Wall -Wextra -std=c11 -Iinclude src/main.c src/bus.c src/railway.c src/user.c src/booking.c -o reservation.exe
 ```
 
-### Step 2: Navigate to the Project Directory
+5. Run the program in Windows PowerShell:
 
-```bash
-cd Bus-Railway-Reservation-System
+```powershell
+.\reservation.exe
 ```
 
-### Step 3: Compile the Program
+# Using Dev-C++
 
-For a single-file implementation:
+1. Create a C Console Project.
+2. Add all five `.c` files from the `src` folder.
+3. Add the `include` folder to the project's Include Directories.
+4. Make sure only `src/main.c` contains a `main()` function.
+5. Compile and run the project.
 
-```bash
-gcc main.c -o reservation
-```
+# Data Storage
 
-### Step 4: Execute the Application
-
-**Windows:**
-
-```bash
-reservation.exe
-```
-## Application Workflow
-
-```text
-          START
-            |
-            v
-      Display Main Menu
-            |
-            v
-     Select an Operation
-            |
-     +------+------+
-     |      |      |
-     v      v      v
-   Book   Cancel  Display
-  Ticket  Ticket   Seats
-     |      |      |
-     v      v      v
- Update  Update  Show Seat
- Records Records Availability
-     |      |      |
-     +------+------+
-            |
-            v
-     Generate Reports
-            |
-            v
-       Exit Program
-```
-
-## Data Management
-
-The application uses file handling to maintain reservation information.
+The system uses text files to store information.
 
 | File | Purpose |
+|---|---|
+| `buses.txt` | Bus information and seat availability |
+| `trains.txt` | Train information and seat availability |
+| `users.txt` | Registered user information |
+| `bookings.txt` | Ticket booking records |
 
-| `passengers.dat` | Stores passenger information. |
-| `bookings.dat` | Stores ticket reservation records. |
-| `cancellations.dat` | Stores ticket cancellation records. |
+# Sample Bus Record
 
-The actual file formats and persistence behavior depend on the implementation.
+```text
+101|Express Bus|Mumbai|Pune|09:00|450|40|40
+```
 
-## Future Enhancements
+# Sample Train Record
 
-- Graphical user interface for improved usability.
-- Passenger and administrator authentication.
-- Real-time seat availability management.
-- Online payment integration.
-- Printable tickets and booking receipts.
-- Advanced search and reservation filtering.
-- Improved input validation and error handling.
+```text
+201|Deccan Express|Mumbai|Pune|08:00|300|100|100
+```
 
-## Learning Outcomes
+The records use the following format:
 
-Through this project, the following programming skills are demonstrated:
+- Bus/Train: `ID|Name|Source|Destination|Time|Fare|TotalSeats|AvailableSeats`
 
-- Understanding and applying fundamental C programming concepts.
-- Designing modular applications using functions.
-- Managing related data using structures and unions.
-- Working with pointers and memory addresses.
-- Implementing file operations for persistent record management.
-- Applying storage classes in practical programming scenarios.
-- Developing a menu-driven management application.
+Keep the data files inside the `data` folder and run the program from the project root directory.
 
-## Project Information
+# Important Notes
 
-| Detail | Description |
+- This is an educational project developed for learning C programming, functions, structures, file handling, and modular programming.
+- The application uses local text files rather than a database.
+- Passwords are stored as plain text in this prototype. Use only dummy credentials; do not use real or reused passwords.
+- Bus and train sample records can be added to their respective text files for testing.
+- This project is intended as a basic single-user, local demonstration, not a production reservation service.
 
-| Project Name | Bus and Railway Reservation Management System |
-| Language | C |
-| Project Type | Console-Based Application |
-| Domain | Reservation Management |
-| Purpose | Academic / Educational Project |
+# Future Improvements
 
-## Author
-
-SHEEBA S
-
-- GitHub:https://github.com/sheeba-sadique
-
----
+- Admin login and transport management
+- Add, update, and delete bus and train records through the menu
+- Improved password security
+- Database integration
+- Better input validation and error handling
+- Graphical user interface
 
 ## License
 
-This project is developed for educational purposes. You may modify and extend it for learning and academic use.
+This project is available for educational and learning purposes.

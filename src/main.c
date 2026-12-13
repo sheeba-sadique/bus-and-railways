@@ -1,70 +1,96 @@
-#include <stdio.h>
-#include "../include/bus.h"
-#include "../include/railway.h"
-#include "../include/user.h"
-#include "../include/booking.h"
 
-int main()
+#include <stdio.h>
+#include "common.h"
+#include "bus.h"
+#include "railway.h"
+#include "user.h"
+#include "booking.h"
+
+int main(void)
 {
     int choice;
 
     do
     {
-        printf("\n====================================");
-        printf("\n BUS AND RAILWAY RESERVATION SYSTEM");
-        printf("\n====================================");
+        printf("\n====================================\n");
+        printf(" BUS AND RAILWAY RESERVATION SYSTEM\n");
+        printf("====================================\n");
 
-        printf("\n1. User Registration");
-        printf("\n2. User Login");
-        printf("\n3. Bus Reservation");
-        printf("\n4. Railway Reservation");
-        printf("\n5. View Bookings");
-        printf("\n6. Cancel Ticket");
-        printf("\n7. Admin Login");
-        printf("\n8. Exit");
+        printf("1. Register User\n");
+        printf("2. Login User\n");
+        printf("3. View Buses\n");
+        printf("4. Search Bus\n");
+        printf("5. View Trains\n");
+        printf("6. Search Train\n");
+        printf("7. Book Ticket\n");
+        printf("8. Cancel Ticket\n");
+        printf("9. View Bookings\n");
+        printf("0. Exit\n");
 
-        printf("\n\nEnter your choice: ");
-        scanf("%d", &choice);
+        printf("\nEnter your choice: ");
 
-        switch(choice)
+        if (scanf("%d", &choice) != 1)
+        {
+            printf("Invalid input! Please enter a number.\n");
+
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+
+            continue;
+        }
+
+        switch (choice)
         {
             case 1:
                 registerUser();
                 break;
 
             case 2:
-                loginUser();
+                if (loginUser())
+                    printf("Login successful!\n");
+                else
+                    printf("Login failed!\n");
                 break;
 
             case 3:
-                searchBus();
+                displayBuses();
                 break;
 
             case 4:
-                searchTrain();
+                searchBus();
                 break;
 
             case 5:
-                viewBookings();
+                displayTrains();
                 break;
 
             case 6:
-                cancelTicket();
+                searchTrain();
                 break;
 
             case 7:
-                printf("\nAdmin module will be added.");
+                bookTicket();
                 break;
 
             case 8:
-                printf("\nThank you for using the system!");
+                cancelTicket();
+                break;
+
+            case 9:
+                viewBookings();
+                break;
+
+            case 0:
+                printf("Thank you for using our system!\n");
                 break;
 
             default:
-                printf("\nInvalid choice!");
+                printf("Invalid choice! Try again.\n");
         }
 
-    } while(choice != 8);
+    } while (choice != 0);
 
     return 0;
 }
+printf("10. View User Details\n");
+printf("11. Logout\n");

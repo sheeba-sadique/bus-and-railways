@@ -1,0 +1,2 @@
+101|KSRTC|Kochi|Bangalore|09:00|450|40|40
+102|Private|Kochi|Chennai|18:00|700|35|35

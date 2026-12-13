@@ -92,3 +92,5 @@ int main(void)
 
     return 0;
 }
+printf("10. View User Details\n");
+printf("11. Logout\n");

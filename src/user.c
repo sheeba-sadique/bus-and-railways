@@ -163,3 +163,7 @@ void displayUserDetails(void)
 
     fclose(fp);
 }
+int getCurrentUserId(void)
+{
+    return currentUserId;
+}

@@ -254,3 +254,28 @@ int updateTrainSeats(int trainId, int seats)
 
     return 1;
 }
+float getTrainFare(int trainId)
+{
+    int id, totalSeats, availableSeats;
+    char name[50], source[50], destination[50], time[10];
+    float fare;
+
+    FILE *fp = fopen(TRAIN_FILE, "r");
+    if (fp == NULL)
+        return -1;
+
+    while (fscanf(fp,
+        "%d|%49[^|]|%49[^|]|%49[^|]|%9[^|]|%f|%d|%d\n",
+        &id, name, source, destination, time,
+        &fare, &totalSeats, &availableSeats) == 8)
+    {
+        if (id == trainId)
+        {
+            fclose(fp);
+            return fare;
+        }
+    }
+
+    fclose(fp);
+    return -1;
+}
